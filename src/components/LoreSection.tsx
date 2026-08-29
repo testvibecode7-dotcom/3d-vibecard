@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Reveal } from './Reveal';
 import { ScrollReveal } from './ScrollReveal';
 import { Shield, Eye, Compass, Crosshair } from 'lucide-react';
+import { ArtifactModelViewer } from './ArtifactModelViewer';
+import { TouchTiltCard } from './TouchTiltCard';
 
 export const LoreSection: React.FC = () => {
   const [activeRelic, setActiveRelic] = useState(0);
@@ -104,13 +106,16 @@ export const LoreSection: React.FC = () => {
           {/* Relic Detail Showcase (Columns 5-12) */}
           <div className="lg:col-span-8 pointer-events-auto">
             <Reveal delay={0.3}>
-              <div className="relative h-full p-8 md:p-10 rounded-xl bg-black/50 border border-white/15 backdrop-blur-2xl flex flex-col justify-between overflow-hidden shadow-2xl">
+              <TouchTiltCard>
+                <div className="relative h-full p-6 sm:p-8 md:p-10 rounded-xl bg-black/50 border border-white/15 backdrop-blur-2xl flex flex-col justify-between overflow-hidden shadow-2xl">
                 {/* Atmospheric Background Watermark */}
                 <div className="absolute -right-12 -bottom-12 opacity-5 pointer-events-none text-white select-none">
                   <Shield className="w-80 h-80 stroke-[0.5]" />
                 </div>
 
                 <div className="relative z-10 flex flex-col gap-6">
+                  <ArtifactModelViewer />
+
                   <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-sm bg-[#c59b6d]/15 border border-[#c59b6d]/30 flex items-center justify-center">
@@ -180,7 +185,8 @@ export const LoreSection: React.FC = () => {
                     <span>→</span>
                   </a>
                 </div>
-              </div>
+                </div>
+              </TouchTiltCard>
             </Reveal>
           </div>
         </div>
